@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { safeHtml } from "./lib/safe-html";
   import { curr_lang, l10n } from "./lib/l10n";
   import { onMount } from "svelte";
   import { persistentSelfRefreshingStore } from "./lib/user";
@@ -151,7 +152,7 @@
 >
   {#if currentNewsItem}
     <div class="news-content text-sm overflow-y-auto">
-      {@html currentNewsItem.contents}
+      {@html safeHtml(currentNewsItem.contents)}
     </div>
   {/if}
 </Popup>

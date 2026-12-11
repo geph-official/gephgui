@@ -6,6 +6,7 @@ import dsv from "@rollup/plugin-dsv";
 // https://vitejs.dev/config/
 export default defineConfig({
   base: "./",
+  build: { minify: "terser", terserOptions: { compress: { drop_console: true } } },
   plugins: [
     svelte(),
     dsv(),

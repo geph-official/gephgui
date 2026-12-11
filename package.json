@@ -7,9 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.json"
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test:security": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "@rollup/plugin-dsv": "^2.0.3",
     "@skeletonlabs/skeleton": "^2.10.3",
     "@skeletonlabs/tw-plugin": "^0.4.0",
@@ -38,6 +40,7 @@
     "crypto-js": "^4.2.0",
     "darkreader": "^4.9.58",
     "detect-nearest-browser-locale": "^19.0.0",
+    "dompurify": "^3.4.17",
     "knuth-shuffle": "^1.0.8",
     "knuth-shuffle-seeded": "^1.0.6",
     "lru-cache": "^11.0.2",

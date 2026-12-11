@@ -26,3 +26,6 @@ yarn-error.log*
 *.dmg
 
 socks2http/
+
+/test-results
+/playwright-report

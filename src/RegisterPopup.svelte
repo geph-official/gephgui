@@ -42,7 +42,6 @@
       const gate = await native_gate();
       if (registerNum !== null) {
         const val = await gate.daemon_rpc("poll_registration", [registerNum]);
-        console.log(val);
         accountSecret = (val as any).secret;
         registerProgress = Math.min((val as any).progress as number, 1.0);
         const diff = (new Date().getTime() - startTime.getTime()) / 1000.0;

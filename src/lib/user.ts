@@ -423,7 +423,6 @@ async function fetchConnectionStatus(): Promise<ConnectionStatus> {
     return "disconnected";
   }
   const info: any = await gate.daemon_rpc("conn_info", []);
-  console.log("INFO", info);
 
   if (info.state === "Connected") {
     const sessions: SessionInfo[] = (info.sessions ?? []).map((s: any) => ({
@@ -514,7 +513,6 @@ export const app_status: Writable<AppStatus | null> =
         account: account as any,
         net_status: net_status as any,
       };
-      console.log("app_status", toret);
       return toret;
     },
     2000, // refresh interval in ms

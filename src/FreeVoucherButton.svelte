@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { safeHtml } from "./lib/safe-html";
   import { ProgressBar } from "@skeletonlabs/skeleton";
   import Popup from "./lib/Popup.svelte";
   import { curr_lang, l10n } from "./lib/l10n";
@@ -79,7 +80,7 @@
       title={l10n($curr_lang, "free-plus")}
     >
       <div class="flex flex-col gap-2">
-        <div class="mb-5 explanation">{@html getExplanation(voucher)}</div>
+        <div class="mb-5 explanation">{@html safeHtml(getExplanation(voucher))}</div>
         {#if applyingVoucher}
           <ProgressBar />
         {:else if isNotificationVoucher(voucher)}
